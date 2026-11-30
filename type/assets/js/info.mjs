@@ -1,5 +1,5 @@
-import { TABS, INFO_HEADERS, infoFromRows } from './site-data.mjs?v=6';
-import { initMenu, watchTab, seedFrom, el, sized } from './site.mjs?v=15';
+import { TABS, INFO_HEADERS, infoFromRows } from './site-data.mjs?v=7';
+import { initMenu, watchTab, seedFrom, el, sized } from './site.mjs?v=16';
 
 const body = document.body;
 const mobile = document.querySelector('.about-m');
@@ -18,7 +18,7 @@ const bi = (tag, className, ko, en) => {
   node.append(Object.assign(el('span', '', ko || ''), { lang: 'ko' }), Object.assign(el('span', '', en || ko || ''), { lang: 'en' }));
   return node;
 };
-// 링크가 있는 이름은 밑줄을 긋고 새 탭에서 연다(잘못 눌러도 사이트가 닫히지 않게).
+// 링크가 있는 이름·활동명은 밑줄을 긋고 새 탭에서 연다(잘못 눌러도 사이트가 닫히지 않게).
 const person = (name, href) => {
   if (!href) return el('span', '', name);
   const a = el('a', 'person-link', name);
@@ -144,7 +144,12 @@ function renderMobile(d) {
   const members = el('ul', 'members');
   for (const m of d.members) { const li = el('li'); li.append(person(m.ko, m.href), person(m.en, m.href)); members.append(li); }
   const works = el('ul', 'works');
-  for (const w of d.works) { const li = el('li'); li.append(el('span', '', w.date), bi('span', '', w.ko, w.en)); works.append(li); }
+  for (const w of d.works) {
+    // 국문/영문 중 하나만 보이는 칸(.bi). 활동 링크가 있으면 두 언어 모두 같은 주소로 건다.
+    const title = el('span', 'bi');
+    title.append(Object.assign(person(w.ko || '', w.href), { lang: 'ko' }), Object.assign(person(w.en || w.ko || '', w.href), { lang: 'en' }));
+    const li = el('li'); li.append(el('span', '', w.date), title); works.append(li);
+  }
 
   mobile.replaceChildren(title, figure, intro,
     block('구성원', 'Member', members),
@@ -183,10 +188,11 @@ function renderDesk(d) {
     grid.append(cell('about-d__head about-d__head--works', el('h2', '', '활동')), cell('about-d__head about-d__head--works', el('h2', '', 'Works')));
     d.works.forEach((w, i) => {
       const ko = el('ul', 'works'), li = el('li');
-      li.append(el('span', '', w.date), el('span', '', w.ko));
+      li.append(el('span', '', w.date), person(w.ko, w.href));
       ko.append(li);
       const row = i ? 'works-row' : 'works-row works-row--first';
-      grid.append(cell(row, ko), cell(row, el('p', '', w.en || w.ko)));
+      const en = el('p'); en.append(person(w.en || w.ko, w.href));
+      grid.append(cell(row, ko), cell(row, en));
     });
   }
   const main = el('div', 'about-d__main');

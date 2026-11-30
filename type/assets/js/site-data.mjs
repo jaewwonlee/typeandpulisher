@@ -83,7 +83,8 @@ export function infoFromRows(rows) {
   const base = rows.find(r => INFO_BASE.some(k => r[k])) || {};
   const ko = paragraphs(base['소개 국문']), en = paragraphs(base['소개 영문']);
   const notice = base['문의 안내 국문'] || base['문의 안내 영문'];
-  const works = rows.filter(r => r['활동 국문'] || r['활동 영문']).map(r => ({ date: r['활동 날짜'], ko: r['활동 국문'], en: r['활동 영문'] }));
+  // '활동 링크'(P열)는 나중에 더한 열이라 필수 열 목록에는 넣지 않는다(없으면 링크 없이 보여준다).
+  const works = rows.filter(r => r['활동 국문'] || r['활동 영문']).map(r => ({ date: r['활동 날짜'], ko: r['활동 국문'], en: r['활동 영문'], href: personLink(r['활동 링크']) }));
   return {
     title: { ko: base['제목 국문'] || '타입앤퍼블리셔', en: base['제목 영문'] || 'Typeandpublisher' },
     intro: Array.from({ length: Math.max(ko.length, en.length) }, (_, i) => ({ ko: ko[i] || '', en: en[i] || '' })),

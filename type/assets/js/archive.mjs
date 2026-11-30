@@ -1,5 +1,5 @@
-import { TABS, ARCHIVE_HEADERS, archiveFromRows } from './site-data.mjs?v=6';
-import { initMenu, watchTab, seedFrom, el, linkify, sized, sideIntro } from './site.mjs?v=15';
+import { TABS, ARCHIVE_HEADERS, archiveFromRows } from './site-data.mjs?v=7';
+import { initMenu, watchTab, seedFrom, el, linkify, sized, sideIntro } from './site.mjs?v=16';
 
 const PAGE_SIZE = 15;
 const table = document.querySelector('.archive-table');

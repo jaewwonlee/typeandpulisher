@@ -1,5 +1,5 @@
 import { SHEET_ID } from './cms-data.mjs?v=7';
-import { TABS, INFO_HEADERS, rowsFromCSV, infoFromRows } from './site-data.mjs?v=6';
+import { TABS, INFO_HEADERS, rowsFromCSV, infoFromRows } from './site-data.mjs?v=7';
 
 // 이스터에그: 푸터의 춤추는 이모티콘을 누르면 그 위에 말풍선으로 웹 크레딧이 나온다(모든 페이지).
 // 이름·역할은 운영 시트 Info 탭의 '크레딧' 열에서 읽고, 못 읽으면 아래 사본을 쓴다.
